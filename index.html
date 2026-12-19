@@ -652,6 +652,13 @@ footer {
   transition: all .15s;
 }
 .mobile-menu a:hover { color: var(--cyan); background: var(--cyan-dim); }
+
+.writeup-filters { display:flex; flex-wrap:wrap; gap:.55rem; margin:0 0 1.6rem; }
+.writeup-filter { border:1px solid var(--border); background:var(--surface); color:var(--muted); border-radius:999px; padding:.55rem .85rem; min-height:40px; font:600 .72rem 'JetBrains Mono',monospace; cursor:pointer; transition:all .2s; }
+.writeup-filter:hover, .writeup-filter:focus-visible, .writeup-filter.is-active { border-color:var(--cyan); color:var(--cyan); background:var(--cyan-dim); outline:none; }
+.writeup-card.is-filtered { display:none; }
+.research-intro { color:var(--muted); max-width:680px; margin:-.6rem 0 1.8rem; }
+@media (max-width:540px) { .writeup-filters { gap:.4rem; } .writeup-filter { flex:1 1 calc(50% - .4rem); padding:.5rem .55rem; } }
 </style>
 </head>
 <body>
@@ -666,7 +673,7 @@ footer {
       <a class="nav-tab" href="#skills">skills</a>
       <a class="nav-tab" href="#cours-ceh">cours CEH</a>
       <a class="nav-tab" href="#writeups">write-ups</a>
-      <a class="nav-tab" href="#repos">repos</a>
+      <a class="nav-tab" href="#research">research</a>
       <a class="nav-tab" href="#contact">contact</a>
     </div>
     <div class="nav-right">
@@ -681,7 +688,7 @@ footer {
     <a href="#skills" onclick="closeMobileMenu()">skills</a>
     <a href="#cours-ceh" onclick="closeMobileMenu()">cours CEH</a>
     <a href="#writeups" onclick="closeMobileMenu()">write-ups</a>
-    <a href="#repos" onclick="closeMobileMenu()">repos</a>
+    <a href="#research" onclick="closeMobileMenu()">research</a>
     <a href="#contact" onclick="closeMobileMenu()">contact</a>
   </div>
 </nav>
@@ -859,6 +866,13 @@ footer {
       Documentation détaillée de mes résolutions de challenges CTF — méthodologie, payloads,
       captures d'écran et recommandations de sécurité. Nouvelle entrée à chaque challenge résolu.
     </p>
+
+    <div class="writeup-filters" role="group" aria-label="Filtrer les write-ups">
+      <button class="writeup-filter is-active" type="button" data-filter="all">Tous</button>
+      <button class="writeup-filter" type="button" data-filter="root-me">Root-Me</button>
+      <button class="writeup-filter" type="button" data-filter="picoctf">picoCTF</button>
+      <button class="writeup-filter" type="button" data-filter="other">Autres défis</button>
+    </div>
     <div class="collapsible-wrap is-open" id="wrap-wu-all">
       <div class="writeup-section-group">
         <div class="writeup-group-label">
@@ -869,7 +883,7 @@ footer {
         <div class="writeup-grid">
 
           <!-- ====== NOUVEAU : Orange CTF 2026 — Write-up le plus récent (14 oct. 2026) ====== -->
-          <a class="writeup-card is-new" href="writeups/orange-ctf-2026.html">
+          <a class="writeup-card is-new" data-category="other" href="writeups/orange-ctf-2026.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">🍊</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -884,7 +898,7 @@ footer {
           </a>
 
           <!-- ====== NOUVEAU : SSTI Jinja2 ====== -->
-          <a class="writeup-card is-new" href="writeups/ssti-jinja2-rce.html">
+          <a class="writeup-card is-new" data-category="other" href="writeups/ssti-jinja2-rce.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">🧬</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -899,7 +913,7 @@ footer {
           </a>
 
           <!-- ====== NOUVEAUX (NEW) : ROOT-ME ====== -->
-          <a class="writeup-card is-new" href="writeups/NTLM_Authentification.html">
+          <a class="writeup-card is-new" data-category="root-me" href="writeups/NTLM_Authentification.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">🔐</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -913,7 +927,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-new" href="writeups/Kerberos_Authentificatio.html">
+          <a class="writeup-card is-new" data-category="root-me" href="writeups/Kerberos_Authentificatio.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">🎫</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -927,7 +941,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-new" href="writeups/LDAP_null%20bind.html">
+          <a class="writeup-card is-new" data-category="root-me" href="writeups/LDAP_null%20bind.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">📂</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -941,7 +955,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-new" href="writeups/DNS_Transfert_de_zone.html">
+          <a class="writeup-card is-new" data-category="root-me" href="writeups/DNS_Transfert_de_zone.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">🌐</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -955,7 +969,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-new" href="writeups/CISCO_mot_de_passe.html">
+          <a class="writeup-card is-new" data-category="root-me" href="writeups/CISCO_mot_de_passe.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">🔧</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -969,7 +983,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-new" href="writeups/Bluetooth_Fichier%20inconnu.html">
+          <a class="writeup-card is-new" data-category="root-me" href="writeups/Bluetooth_Fichier%20inconnu.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">📶</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -983,7 +997,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-new" href="writeups/Authentification_twitter.html">
+          <a class="writeup-card is-new" data-category="root-me" href="writeups/Authentification_twitter.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">🐦</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -997,7 +1011,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-new" href="writeups/IP_Time_To_Live.html">
+          <a class="writeup-card is-new" data-category="root-me" href="writeups/IP_Time_To_Live.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">⏱️</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -1011,7 +1025,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-new" href="writeups/RH_Trame.html">
+          <a class="writeup-card is-new" data-category="root-me" href="writeups/RH_Trame.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">📡</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -1026,7 +1040,7 @@ footer {
           </a>
 
           <!-- ====== ANCIENS (ANCIEN) : picoCTF / HackTheBox ====== -->
-          <a class="writeup-card is-old" href="writeups/ssti2-picoctf2025.html">
+          <a class="writeup-card is-old" data-category="picoctf" href="writeups/ssti2-picoctf2025.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">🧬</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -1040,7 +1054,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-old" href="writeups/power-cookie-picoctf2022.html">
+          <a class="writeup-card is-old" data-category="picoctf" href="writeups/power-cookie-picoctf2022.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">🍪</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -1054,7 +1068,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-old" href="writeups/roboto-sans-picoctf2022.html">
+          <a class="writeup-card is-old" data-category="picoctf" href="writeups/roboto-sans-picoctf2022.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">🤖</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -1068,7 +1082,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-old" href="writeups/java-rmi-metasploitable2.html">
+          <a class="writeup-card is-old" data-category="other" href="writeups/java-rmi-metasploitable2.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">☕</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -1082,7 +1096,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-old" href="writeups/findme-picoctf2023.html">
+          <a class="writeup-card is-old" data-category="picoctf" href="writeups/findme-picoctf2023.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">↪️</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -1096,7 +1110,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-old" href="writeups/termux-pentest-guide.html">
+          <a class="writeup-card is-old" data-category="other" href="writeups/termux-pentest-guide.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">📱</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -1110,7 +1124,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-old" href="writeups/nosql-injection-picoctf2024.html">
+          <a class="writeup-card is-old" data-category="picoctf" href="writeups/nosql-injection-picoctf2024.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">🍃</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -1124,7 +1138,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-old" href="writeups/sqlilite-picoctf2022.html">
+          <a class="writeup-card is-old" data-category="picoctf" href="writeups/sqlilite-picoctf2022.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">🗄️</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -1138,7 +1152,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-old" href="writeups/sql1-picoctf2026.html">
+          <a class="writeup-card is-old" data-category="picoctf" href="writeups/sql1-picoctf2026.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">🤖</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -1152,7 +1166,7 @@ footer {
             </div>
           </a>
 
-          <a class="writeup-card is-old" href="writeups/Three.html">
+          <a class="writeup-card is-old" data-category="other" href="writeups/Three.html">
             <div class="writeup-thumb"><span class="writeup-thumb-icon">☁️</span></div>
             <div class="writeup-body">
               <div class="writeup-tags">
@@ -1178,9 +1192,10 @@ footer {
     </div>
   </section>
 
-  <section class="section" id="repos">
+  <section class="section" id="research"><span id="repos"></span>
     <div class="section-label">// <span>repositories</span></div>
-    <h2 class="section-title" style="margin-bottom:1.8rem;">Outils & Recherches</h2>
+    <h2 class="section-title" style="margin-bottom:1.8rem;">Security Research &amp; Tools</h2>
+    <p class="research-intro">Outils, laboratoires et recherches personnelles : réseau, OSINT, sécurité web, Android et automatisation.</p>
     <div class="repo-grid">
       <a class="repo-card" href="https://github.com/exploit4040/CyberTrace" target="_blank" rel="noopener">
         <div class="repo-top"><span class="repo-name">CyberTrace</span><span class="repo-star">★ 3</span></div>
@@ -1279,6 +1294,18 @@ const observer = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.35, rootMargin: '-80px 0px -40% 0px' });
 sections.forEach(s => observer.observe(s));
+
+
+function setupWriteupFilters() {
+  const cards = document.querySelectorAll('.writeup-card[data-category]');
+  const buttons = document.querySelectorAll('.writeup-filter');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    buttons.forEach(b => b.classList.toggle('is-active', b === button));
+    cards.forEach(card => card.classList.toggle('is-filtered', filter !== 'all' && card.dataset.category !== filter));
+  }));
+}
+setupWriteupFilters();
 
 function toggleSection(wrapId, btnId) {
   const wrap = document.getElementById(wrapId);
