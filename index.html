@@ -553,6 +553,28 @@ main { max-width: 1140px; margin: 0 auto; padding: 0 2rem; position: relative; z
 .writeup-card.placeholder .writeup-body { align-items: center; text-align: center; justify-content: center; }
 .writeup-card.placeholder:hover { transform: none; box-shadow: none; border-color: var(--border); }
 
+
+/* Pinned and bottom write-up navigation */
+.pinned-writeups { margin: 1rem 0 1.5rem; padding: 1rem; background: linear-gradient(135deg, rgba(0,229,184,.08), rgba(13,20,36,.75)); border: 1px solid rgba(0,229,184,.24); border-radius: 14px; }
+.pinned-heading { display:flex; align-items:center; gap:.55rem; margin-bottom:.75rem; font:700 .7rem 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--cyan); }
+.pinned-heading::before { content:'📌'; font-size:.9rem; }
+.pinned-scroll, .all-writeups-scroll { display:flex; gap:.65rem; overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:var(--cyan) var(--surface2); -webkit-overflow-scrolling:touch; padding-bottom:.3rem; }
+.pinned-scroll::-webkit-scrollbar, .all-writeups-scroll::-webkit-scrollbar { height:6px; }
+.pinned-scroll::-webkit-scrollbar-track, .all-writeups-scroll::-webkit-scrollbar-track { background:var(--surface2); border-radius:99px; }
+.pinned-scroll::-webkit-scrollbar-thumb, .all-writeups-scroll::-webkit-scrollbar-thumb { background:var(--cyan); border-radius:99px; }
+.rail-writeup-link { flex:0 0 auto; display:flex; align-items:center; gap:.55rem; min-height:42px; max-width:250px; padding:.55rem .75rem; background:rgba(6,10,20,.72); border:1px solid var(--border); border-radius:9px; color:var(--text); text-decoration:none; scroll-snap-align:start; transition:border-color .2s, transform .2s, background .2s; }
+.rail-writeup-link:hover, .rail-writeup-link:focus-visible { border-color:var(--cyan); background:var(--cyan-dim); transform:translateY(-2px); outline:none; }
+.rail-writeup-icon { font-size:1.05rem; flex-shrink:0; }
+.rail-writeup-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:600 .7rem 'JetBrains Mono',monospace; }
+.rail-writeup-new { color:var(--cyan); font:700 .56rem 'JetBrains Mono',monospace; letter-spacing:.06em; }
+body { padding-bottom: 4.5rem; }
+.bottom-writeups-bar { position:fixed; left:0; right:0; bottom:0; z-index:620; padding:.55rem max(1rem, env(safe-area-inset-left)) calc(.55rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-right)); background:rgba(6,10,20,.94); border-top:1px solid rgba(0,229,184,.28); box-shadow:0 -10px 30px rgba(0,0,0,.28); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+.bottom-writeups-inner { max-width:1180px; margin:0 auto; display:flex; align-items:center; gap:.7rem; }
+.bottom-writeups-label { flex:0 0 auto; color:var(--cyan); font:700 .62rem 'JetBrains Mono',monospace; letter-spacing:.08em; text-transform:uppercase; }
+.all-writeups-scroll { flex:1; min-width:0; padding-bottom:.15rem; }
+.all-writeups-scroll .rail-writeup-link { min-height:34px; padding:.35rem .65rem; border-radius:7px; }
+@media (max-width:640px) { .pinned-writeups { padding:.8rem; } .rail-writeup-link { max-width:220px; } .bottom-writeups-label { font-size:.55rem; } .bottom-writeups-inner { gap:.45rem; } }
+
 .repo-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1rem;
@@ -884,6 +906,12 @@ footer {
       Documentation détaillée de mes résolutions de challenges CTF — méthodologie, payloads,
       captures d'écran et recommandations de sécurité. Nouvelle entrée à chaque challenge résolu.
     </p>
+
+
+    <div class="pinned-writeups" aria-label="Nouveaux write-ups épinglés">
+      <div class="pinned-heading">Nouveaux write-ups épinglés</div>
+      <div class="pinned-scroll" id="pinnedWriteups"></div>
+    </div>
 
     <div class="writeup-filters" role="group" aria-label="Filtrer les write-ups">
       <button class="writeup-filter is-active" type="button" data-filter="all">Tous</button>
@@ -1339,6 +1367,23 @@ function setupWriteupFilters() {
     cards.forEach(card => card.classList.toggle('is-filtered', filter !== 'all' && card.dataset.category !== filter));
   }));
 }
+
+function buildWriteupRails() {
+  const cards = [...document.querySelectorAll('.writeup-card[data-category]')];
+  const pinned = document.getElementById('pinnedWriteups');
+  const all = document.getElementById('allWriteupsRail');
+  const makeLink = card => {
+    const link = document.createElement('a');
+    link.className = 'rail-writeup-link';
+    link.href = card.getAttribute('href');
+    link.innerHTML = `<span class="rail-writeup-icon">${card.querySelector('.writeup-thumb-icon')?.textContent || '▸'}</span><span class="rail-writeup-title">${card.querySelector('.writeup-title')?.textContent || 'Write-up'}</span>${card.classList.contains('is-new') ? '<span class="rail-writeup-new">NEW</span>' : ''}`;
+    return link;
+  };
+  cards.filter(card => card.classList.contains('is-new')).forEach(card => pinned?.appendChild(makeLink(card)));
+  cards.forEach(card => all?.appendChild(makeLink(card)));
+  if (pinned && !pinned.children.length) pinned.closest('.pinned-writeups')?.remove();
+}
+buildWriteupRails();
 setupWriteupFilters();
 
 function toggleSection(wrapId, btnId) {
@@ -1355,5 +1400,10 @@ function closeMobileMenu() {
   document.getElementById('mobileMenu').classList.remove('open');
 }
 </script>
+
+  <div class="bottom-writeups-bar" aria-label="Navigation rapide de tous les write-ups">
+    <div class="bottom-writeups-inner"><span class="bottom-writeups-label">Write-ups</span><div class="all-writeups-scroll" id="allWriteupsRail"></div></div>
+  </div>
+
 </body>
 </html>
