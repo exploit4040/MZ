@@ -937,7 +937,7 @@ footer {
               </div>
               <div class="writeup-title">Gantelet Web — picoCTF 2020</div>
               <div class="writeup-desc">Cinq contournements successifs d’une blacklist SQL pour obtenir un accès admin dans une application SQLite vulnérable.</div>
-              <div class="writeup-date"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>19 déc. 2026</div>
+              <div class="writeup-date"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>19 déc. 2026 · 15h13</div>
               <div class="writeup-footer"><span>Web Exploitation · picoCTF</span><span class="writeup-arrow">→</span></div>
             </div>
           </a>
@@ -1384,6 +1384,33 @@ function buildWriteupRails() {
   if (pinned && !pinned.children.length) pinned.closest('.pinned-writeups')?.remove();
 }
 buildWriteupRails();
+
+function startWriteupAutoScroll() {
+  const rail = document.getElementById('allWriteupsRail');
+  if (!rail) return;
+  let paused = false, direction = 1, last = 0;
+  const pause = () => { paused = true; };
+  const resume = () => { paused = false; };
+  rail.addEventListener('pointerenter', pause);
+  rail.addEventListener('pointerleave', resume);
+  rail.addEventListener('focusin', pause);
+  rail.addEventListener('focusout', resume);
+  rail.addEventListener('touchstart', pause, { passive: true });
+  rail.addEventListener('touchend', () => setTimeout(resume, 900), { passive: true });
+  const tick = time => {
+    if (!last) last = time;
+    if (!paused && rail.scrollWidth > rail.clientWidth) {
+      const delta = Math.min((time - last) * 0.035, 1.2);
+      rail.scrollLeft += delta * direction;
+      if (rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 1) direction = -1;
+      if (rail.scrollLeft <= 0) direction = 1;
+    }
+    last = time;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+startWriteupAutoScroll();
 setupWriteupFilters();
 
 function toggleSection(wrapId, btnId) {
