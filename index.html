@@ -660,17 +660,24 @@ footer {
 .research-intro { color:var(--muted); max-width:680px; margin:-.6rem 0 1.8rem; }
 @media (max-width:540px) { .writeup-filters { gap:.4rem; } .writeup-filter { flex:1 1 calc(50% - .4rem); padding:.5rem .55rem; } }
 
-/* Mobile readability: keep the whoami terminal inside the viewport. */
+/* Mobile visual style: preserve the full whoami text inside the viewport. */
 @media (max-width: 640px) {
-  .whoami-wrap { min-width: 0; width: 100%; }
+  .whoami-wrap {
+    min-width: 0;
+    width: 100%;
+    border-color: rgba(0,229,184,.24);
+    box-shadow: 0 14px 42px rgba(0,0,0,.42), 0 0 24px rgba(0,229,184,.05);
+  }
+  .whoami-bar { padding: .75rem .9rem; }
   .whoami-wrap pre {
-    padding: 1rem .8rem;
-    font-size: .62rem;
-    line-height: 1.65;
+    padding: 1.15rem .9rem 1.3rem;
+    font-size: .68rem;
+    line-height: 1.58;
+    letter-spacing: -.015em;
     white-space: pre-wrap;
     overflow-x: hidden;
     overflow-wrap: anywhere;
-    word-break: break-word;
+    word-break: normal;
   }
   .whoami-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
